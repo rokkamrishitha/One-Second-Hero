@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>One Second Hero – Freeze Time, Find Water, Deliver</title>
+<meta name="description" content="A 3D browser adventure. Choose a place, freeze time, find hidden magical water, bring an object to life and deliver it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="One Second Hero"><meta property="og:description" content="Freeze time, find hidden water, activate objects and deliver them across four 3D places.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div class="hud"><div class="chip" id="pl"></div><div class="chip" id="obj"></div><div class="chip">⏱ <span id="tm">0</span>s</div><div class="chip">⚡ Freeze<div class="bar"><i id="en"></i></div></div><div class="chip">💧 <span id="wt">0</span> ml</div><div class="chip" id="st"></div></div>
+<div id="ft">❄ TIME FROZEN</div><div id="fz"></div><div id="prompt"></div><div id="toast"></div>
+<div id="react">FREEZE NOW! Press F / tap ❄<div id="rb"></div></div>
+<div id="joy"><i></i></div>
+<div class="btns"><button id="bF">❄ Freeze (F)</button><button class="alt" id="bE">Interact (E)</button><button class="alt" id="bJ">Jump</button><button class="alt" id="bI">Bag (I)</button><button class="alt" id="bH">Hint (H)</button><button class="alt" id="bP">Pause</button></div>
+
+<div class="ov on" id="oLogin"><div class="card"><h1>⏱ ONE SECOND HERO</h1><div class="sm" style="margin-bottom:12px">Explore · Freeze · Discover · Deliver</div>
+<p class="sm">Enter your hero name. Your progress is saved on this device under that name.</p>
+<input id="nm" maxlength="16" placeholder="Hero name" autocomplete="off">
+<div class="row"><span class="sm">Outfit:</span><button class="sw sel" data-c="3b5bdb" style="background:#3b5bdb"></button><button class="sw" data-c="e03131" style="background:#e03131"></button><button class="sw" data-c="2f9e44" style="background:#2f9e44"></button><button class="sw" data-c="f08c00" style="background:#f08c00"></button></div>
+<div class="row"><button id="lg">Log in &amp; play</button><span class="sm" id="lm" style="color:#ff8a8a"></span></div></div></div>
+
+<div class="ov" id="oHome"><div class="card w"><div class="row" style="justify-content:space-between"><div><h2 id="hw"></h2><div class="sm" id="hs"></div></div><button class="alt" id="lo">Log out</button></div>
+<div class="sm">Choose a place. Every place has its own mission, hidden water and goal.</div><div class="grid" id="grid"></div><div class="sm">Arrow keys move · Shift run · Space jump · hold mouse &amp; drag to look · E / Enter interact · F freeze · I bag · H hint · Esc pause. On phones: joystick, drag the right side to look.</div></div></div>
+
+<div class="ov sh" id="oBrief"><div class="card"><div style="font-size:40px" id="bi"></div><h2 id="bt2"></h2><p id="bs"></p><div class="sm" id="bd"></div><div class="row"><button id="bg">Start mission</button><button class="alt" id="bb">Back</button></div></div></div>
+
+<div class="ov sh" id="oWater"><div class="card"><h2>💧 Hidden water source</h2><p class="sm">Needed: <b class="nd">5</b> ml · Source left: <b id="av">8</b> ml</p>
+<div class="row" style="align-items:flex-start"><div style="position:relative;width:64px;height:210px;border:3px solid #8aa;border-radius:8px 8px 18px 18px;overflow:hidden"><div id="bf" style="position:absolute;left:0;right:0;bottom:0;height:0;background:#42d4ff;transition:height .25s"></div></div><div id="tk" style="position:relative;height:210px;width:130px"></div><div><b style="font-size:28px" id="wc">0</b> ml in bottle<div class="sm">Source left: <b id="sl">8</b> ml</div></div></div>
+<div class="row"><button class="alt" id="wm">Pour back −1</button><button class="alt" id="wp">Fill +1</button><button class="alt" id="wp5">Fill +5</button><button class="alt" id="we">Empty</button></div>
+<div class="row"><button id="wk">Take bottle</button><button class="alt" id="wx">Close</button></div><div class="sm" id="wmsg"></div></div></div>
+<div class="ov sh" id="oInv"><div class="card"><h2>🎒 Inventory</h2><div class="sm">Pick the water container, then the target object, then Activate (stand near the object).</div><div class="row" id="items"></div><div class="row"><button id="act">ACTIVATE</button><button class="alt" id="ix">Close</button></div><div class="sm" id="imsg"></div></div></div>
+<div class="ov sh" id="oPause"><div class="card"><h2>Paused</h2><div class="row"><button id="rs">Resume</button><button class="alt" id="rt">Restart</button><button class="alt" id="ph">Home</button></div></div></div>
+<div class="ov sh" id="oEnd"><div class="card"><h2 id="et"></h2><p id="eb"></p><div class="row"><button id="er">Play again</button><button class="alt" id="eh">Home</button></div></div></div>
+<div class="ov sh" id="err"><div class="card"><h2>Couldn’t start the game</h2><p class="sm">Your browser could not load the 3D engine. Check your internet connection, make sure WebGL is enabled, then reload.</p><button onclick="location.reload()">Reload</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script src="js/engine.js"></script>
+<script src="js/places.js"></script>
+<script src="js/game.js"></script>
+</body></html>
